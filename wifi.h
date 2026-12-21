@@ -14,10 +14,11 @@ void setup() {
 void loop() {
   if (WiFi.status() == WL_CONNECTED) {
     WiFiClientSecure client;
-    client.setInsecure();
-
     HTTPClient http;
+  
+    client.setInsecure();
     http.begin(client, URL);
+    http.GET();
     http.end();
   }
   delay(10000);
