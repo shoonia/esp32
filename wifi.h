@@ -27,11 +27,11 @@ void setup() {
 
   do {
     delay(1000);
-  } while (WiFi.status() != WL_CONNECTED);
+  } while (!WiFi.isConnected());
 }
 
 void loop() {
-  if (WiFi.status() == WL_CONNECTED) {
+  if (WiFi.isConnected()) {
     WiFiClientSecure client;
     HTTPClient http;
 
