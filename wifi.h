@@ -22,6 +22,8 @@ void setup() {
 
   WiFi.mode(WIFI_STA);
   WiFi.begin(SSID, PASS);
+  WiFi.setAutoReconnect(true);
+  WiFi.setSleep(false);
 
   do {
     delay(1000);
@@ -29,24 +31,19 @@ void setup() {
 }
 
 void loop() {
-  if (WiFi.status() != WL_CONNECTED) {
-    WiFi.reconnect();
-    delay(1000);
-    return;
+  if (WiFi.status() == WL_CONNECTED) {
+    WiFiClientSecure client;
+    HTTPClient http;
+
+    client.setInsecure();
+    http.setTimeout(5000);
+
+    if (http.begin(client, URL)) {
+      http.addHeader("x-api-key", API_KEY);
+      http.GET();
+      http.end();
+      blinkLed();
+    }
   }
-
-  WiFiClientSecure client;
-  HTTPClient http;
-
-  client.setInsecure();
-  http.setTimeout(5000);
-
-  if (http.begin(client, URL)) {
-    http.addHeader("x-api-key", API_KEY);
-    http.GET();
-    http.end();
-    blinkLed();
-  }
-
   delay(9500);
 }
