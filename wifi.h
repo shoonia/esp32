@@ -14,14 +14,15 @@ HTTPClient http;
 void setup() {
   client.setInsecure();
   http.setTimeout(5000);
+  WiFi.mode(WIFI_STA);
   WiFi.begin(SSID, PASS);
   while (WiFi.status() != WL_CONNECTED) delay(1000);
 }
 
 void loop() {
   if (WiFi.status() == WL_CONNECTED) {
-    http.addHeader("x-api-key", API_KEY);
     http.begin(client, URL);
+    http.addHeader("x-api-key", API_KEY);
     http.GET();
     http.end();
   }
