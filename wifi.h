@@ -40,9 +40,12 @@ void loop() {
 
     if (http.begin(client, URL)) {
       http.addHeader("x-api-key", API_KEY);
-      http.GET();
+      int code = http.GET();
       http.end();
-      blinkLed();
+
+      if (code == 204) {
+        blinkLed();
+      }
     }
   }
   delay(9500);
