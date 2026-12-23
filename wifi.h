@@ -26,16 +26,6 @@ void setup() {
   WiFi.setSleep(false);
 }
 
-void setup() {
-  pinMode(LED_PIN, OUTPUT);
-  digitalWrite(LED_PIN, HIGH);
-
-  WiFi.mode(WIFI_STA);
-  WiFi.begin(SSID, PASS);
-  WiFi.setAutoReconnect(true);
-  WiFi.setSleep(false);
-}
-
 void loop() {
   if (WiFi.isConnected()) {
     WiFiClientSecure client;
