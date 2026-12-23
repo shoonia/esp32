@@ -5,7 +5,7 @@
 const char* SSID = "WIFI_NAME";
 const char* PASS = "WIFI_PASS";
 
-const char* URL = "https://PING_URL";
+const char* PING_URL = "https://PING_URL";
 const char* API_KEY = "API_KEY";
 
 constexpr int LED_PIN = 8;
@@ -44,7 +44,7 @@ void loop() {
     HTTPClient http;
     http.setTimeout(5000);
 
-    if (http.begin(client, URL)) {
+    if (http.begin(client, PING_URL)) {
       http.addHeader("x-api-key", API_KEY);
       int code = http.GET();
       http.end();
