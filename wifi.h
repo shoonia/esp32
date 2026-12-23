@@ -24,18 +24,24 @@ void setup() {
   WiFi.begin(SSID, PASS);
   WiFi.setAutoReconnect(true);
   WiFi.setSleep(false);
+}
 
-  do {
-    delay(1000);
-  } while (!WiFi.isConnected());
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, HIGH);
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(SSID, PASS);
+  WiFi.setAutoReconnect(true);
+  WiFi.setSleep(false);
 }
 
 void loop() {
   if (WiFi.isConnected()) {
     WiFiClientSecure client;
-    HTTPClient http;
-
     client.setInsecure();
+
+    HTTPClient http;
     http.setTimeout(5000);
 
     if (http.begin(client, URL)) {
@@ -47,6 +53,8 @@ void loop() {
         blinkLed();
       }
     }
+    delay(9500);
+  } else {
+    delay(1000);
   }
-  delay(9500);
 }
