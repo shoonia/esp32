@@ -10,7 +10,7 @@ const char* API_KEY = "API_KEY";
 
 constexpr int LED_PIN = 8;
 
-void blinkLed() {
+inline void blinkLed() {
   digitalWrite(LED_PIN, LOW);
   delay(500);
   digitalWrite(LED_PIN, HIGH);
@@ -48,3 +48,4 @@ void loop() {
     delay(2000);
   }
 }
+
