@@ -32,7 +32,7 @@ void loop() {
     client.setInsecure();
 
     HTTPClient http;
-    http.setTimeout(5000);
+    http.setTimeout(3000);
 
     if (http.begin(client, PING_URL)) {
       http.addHeader("x-api-key", API_KEY);
@@ -43,8 +43,8 @@ void loop() {
         blinkLed();
       }
     }
-    delay(9500);
+    delay(20000);
   } else {
-    delay(1000);
+    delay(2000);
   }
 }
